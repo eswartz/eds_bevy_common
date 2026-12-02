@@ -222,13 +222,15 @@ pub(crate) fn check_player_environment_fps(
 }
 
 pub(crate) fn check_player_environment_space(
-    mut player_q: Query<(Entity, &PlayerMovement, &mut LinearVelocity), With<Player>>,
+    mut player_q: Query<(Entity, &mut PlayerMovement, &mut LinearVelocity), With<Player>>,
     settings: Res<PlayerInputSettings>,
 ) {
-    for (_player_ent, movement, mut vel) in player_q.iter_mut() {
+    for (_player_ent, mut movement, mut vel) in player_q.iter_mut() {
         if movement.state == MovementState::Scripted {
             continue;
         }
+
+        movement.state = MovementState::Floating;
 
         if movement.velocity.length() < 0.01 {
             // Lose speed gradually.
